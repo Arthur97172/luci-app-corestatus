@@ -1,6 +1,6 @@
 {
 	"admin/status/realtime/corestatus": {
-		"title": "Load and Temperature",
+		"title": "Core Monitoring",
 		"order": 9,
 		"action": {
 			"type": "view",

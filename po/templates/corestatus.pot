@@ -40,7 +40,7 @@ msgstr ""
 msgid "Load"
 msgstr ""
 
-msgid "Load and Temperature"
+msgid "Core Monitoring"
 msgstr ""
 
 msgid "Load of each CPU"

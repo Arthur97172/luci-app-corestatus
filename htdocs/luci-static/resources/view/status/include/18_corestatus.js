@@ -67,7 +67,7 @@ document.head.append(E('style', {'type': 'text/css'},
 `));
 
 return baseclass.extend({
-	title             : _('Load and Temperature'),
+	title             : _('Core Monitoring'),
 
 	viewName          : 'core_status',
 

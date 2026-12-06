@@ -1,4 +1,4 @@
-# Load and Temperature (luci-app-corestatus)
+# Core Monitoring (luci-app-corestatus)
 
 English | [简体中文](README.md)
 
@@ -6,8 +6,8 @@ An OpenWrt / LuCI status plugin that shows CPU load, automatically discovers the
 
 It adds two entry points:
 
-- **Status → Overview**: a "Load and Temperature" widget on the overview page, refreshed every 5 seconds, showing total and per-CPU load plus GPU/NPU rows, with the temperature sensor block embedded below them.
-- **Status → Realtime → Load and Temperature**: a load and temperature graph page sampled every 3 seconds; a switch at the top selects "Load" or "Temperature", with tabs for Total and each CPU or for each sensor, and current, average and peak values for the curves.
+- **Status → Overview**: a "Core Monitoring" widget on the overview page, refreshed every 5 seconds, showing total and per-CPU load plus GPU/NPU rows, with the temperature sensor block embedded below them.
+- **Status → Realtime → Core Monitoring**: a load and temperature graph page sampled every 3 seconds; a switch at the top selects "Load" or "Temperature", with tabs for Total and each CPU or for each sensor, and current, average and peak values for the curves.
 
 ## Features
 
@@ -17,7 +17,7 @@ It adds two entry points:
 - **Automatic GPU / NPU discovery**: hardware is scanned at start-up and a row is shown only when the device exists; systems without a GPU/NPU show the CPU section alone, with no empty rows.
 - **Load and frequency presented separately**: a progress bar is drawn when a load counter exists; otherwise only the frequency is shown (the device name is added when there are several devices of the same kind), with no empty bar and no "unavailable".
 - **Automatic numbering for multiple devices**: for example `GPU 1` and `GPU 2`, each labelled "Load" or "Frequency" according to the data actually available.
-- **Temperature sensors**: reads hwmon and thermal zones; the temperature block is embedded in the Load and Temperature widget, offers card, list, table and bar views with the same tab styling as the load view tabs, and colour-codes hot/overheat thresholds. A channel whose driver blocks a read is probed once and then skipped, so polling never stalls the kernel.
+- **Temperature sensors**: reads hwmon and thermal zones; the temperature block is embedded in the Core Monitoring widget, offers card, list, table and bar views with the same tab styling as the load view tabs, and colour-codes hot/overheat thresholds. A channel whose driver blocks a read is probed once and then skipped, so polling never stalls the kernel.
 - **Overflowing tabs**: when the load or temperature tab bar does not fit on one line, ‹ / › buttons appear at both ends to step to the previous/next tab and scroll it into view; they stay hidden while every tab fits.
 - **Read-only, no daemon**: all data is read through rpcd. The plugin writes no UCI configuration and starts no background service.
 
@@ -78,7 +78,7 @@ The parsers understand these load formats:
    apk add --allow-untrusted /tmp/luci-i18n-corestatus-zh-cn-*.apk
    ```
 
-3. Reload LuCI: the temperature sensor block appears below the "Load and Temperature" widget on the overview page, and "Status → Realtime → Load and Temperature" gains a Load/Temperature switch.
+3. Reload LuCI: the temperature sensor block appears below the "Core Monitoring" widget on the overview page, and "Status → Realtime → Core Monitoring" gains a Load/Temperature switch.
 
 > Temperature support depends on `ucode` and `ucode-mod-fs` (pulled in by the package; `rpcd-mod-ucode` is already a dependency of `luci-base`). Without the language pack the interface is English. The package architecture is `all`; it contains only front-end resources and works on ARM, x86, MIPS and other targets alike.
 
@@ -114,7 +114,7 @@ Some vendor firmware renders the overview from a fixed include list and never lo
 
 ### Status overview
 
-1. Open "Status → Overview" and find the "Load and Temperature" widget.
+1. Open "Status → Overview" and find the "Core Monitoring" widget.
 2. Below the widget title is a "Load" subheading, followed by the four view tabs: **Load**, **Detailed load**, **Load of each CPU** and **Detailed load of each CPU**. Click one to switch; the choice is remembered by the browser.
 3. The first load needs two samples, so values read "Calculating..." briefly and appear after about 5 seconds.
 4. A "CPU Frequency" row appears below the CPU table when a frequency can be read. When the device has a GPU/NPU, their rows follow it:
@@ -126,7 +126,7 @@ Some vendor firmware renders the overview from a fixed include list and never lo
 
 ### Realtime status page
 
-1. Open "Status → Realtime → Load and Temperature".
+1. Open "Status → Realtime → Core Monitoring".
 2. The switch at the top of the page toggles between **Load** and **Temperature**; the choice is stored in the browser.
 3. "Load" has tabs for Total and each CPU, with current, average and peak values for the User, System, Sirq and Total curves.
 4. "Temperature" has a tab per sensor, with current, minimum, average and peak values and the hot/overheat threshold lines.

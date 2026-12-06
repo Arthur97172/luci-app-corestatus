@@ -101,7 +101,7 @@ return view.extend({
 		}, this), this.pollInterval);
 
 		return E([], [
-			E('h2', _('Load and Temperature')),
+			E('h2', _('Core Monitoring')),
 			E('div', {'class': 'cbi-map-descr'},
 				_('This page displays CPU load and temperature sensor data at %d second interval.')
 					.format(this.pollInterval)),
