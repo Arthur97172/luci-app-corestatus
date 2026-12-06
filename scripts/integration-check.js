@@ -114,7 +114,7 @@ function test(name, fn) { tests.push([name, fn]); }
 
 test('section title', () => {
 	const m = instantiate({});
-	assert.strictEqual(m.title, 'Load and Temperature');
+	assert.strictEqual(m.title, 'Core Monitoring');
 });
 
 test('device classification', () => {

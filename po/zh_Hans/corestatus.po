@@ -52,8 +52,8 @@ msgstr "GPU 负载"
 msgid "Load"
 msgstr "负载"
 
-msgid "Load and Temperature"
-msgstr "负载与温度"
+msgid "Core Monitoring"
+msgstr "核心监控"
 
 msgid "Load of each CPU"
 msgstr "CPU 负载"
